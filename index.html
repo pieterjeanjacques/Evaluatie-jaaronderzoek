@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evaluatieformulier Mentor – Jaaronderzoek (O2 + V3) | Ter Sterre</title>
+<style>
+  :root {
+    --dark-blue: #1F4E79;
+    --medium-blue: #5B9BD5;
+    --light-blue: #D6E3F0;
+    --yellow: #FFF2CC;
+    --green: #C6EFCE;
+    --light-gray: #F5F7FA;
+    --border: #A0A0A0;
+    --text: #222;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    background: #e8eef5;
+    color: var(--text);
+    line-height: 1.45;
+    padding: 20px 12px 60px;
+  }
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    overflow: hidden;
+  }
+  header {
+    background: linear-gradient(135deg, var(--dark-blue), #2a6a9e);
+    color: white;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  header .logo-title { display: flex; align-items: center; gap: 16px; }
+  header h1 { font-size: 1.45rem; font-weight: 700; margin: 0; }
+  header .subtitle { font-size: 0.95rem; opacity: 0.9; margin-top: 2px; }
+  header .badge {
+    background: rgba(255,255,255,0.18);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .content { padding: 24px 28px 32px; }
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .info-grid label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--dark-blue);
+    margin-bottom: 4px;
+  }
+  .info-grid input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #ccd;
+    border-radius: 6px;
+    font-size: 0.95rem;
+  }
+  .info-grid input:focus { outline: 2px solid var(--medium-blue); border-color: transparent; }
+  .intro {
+    background: var(--light-blue);
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+    border-left: 4px solid var(--medium-blue);
+  }
+  .section {
+    margin-bottom: 28px;
+    border: 1px solid #dde3ea;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .section-title {
+    background: var(--medium-blue);
+    color: white;
+    padding: 11px 16px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+  }
+  th {
+    background: var(--dark-blue);
+    color: white;
+    padding: 10px 8px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.78rem;
+  }
+  th:first-child { text-align: left; width: 15%; }
+  td {
+    border: 1px solid #e0e5eb;
+    padding: 10px 8px;
+    vertical-align: top;
+  }
+  td.crit {
+    background: var(--light-blue);
+    font-weight: 600;
+    width: 15%;
+    font-size: 0.8rem;
+  }
+  td.desc {
+    width: 18.5%;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+  }
+  td.desc:hover { background: #f0f7ff; }
+  td.desc.selected {
+    background: #c8e6c9 !important;
+    box-shadow: inset 0 0 0 2px #4caf50;
+  }
+  td.desc .score-hint {
+    display: none;
+    position: absolute;
+    top: 4px; right: 6px;
+    background: #4caf50;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 10px;
+  }
+  td.desc.selected .score-hint { display: inline-block; }
+  td.score-cell {
+    background: var(--yellow);
+    text-align: center;
+    font-weight: 700;
+    font-size: 1rem;
+    width: 7%;
+    vertical-align: middle;
+  }
+  .bv-row td {
+    background: #E2EFDA;
+    font-style: italic;
+    font-size: 0.78rem;
+    padding: 8px 12px;
+  }
+  .bv-row .score-cell { background: var(--green); font-style: normal; }
+  .feedback-box {
+    background: var(--light-gray);
+    padding: 12px 14px;
+    border-top: 1px solid #dde3ea;
+  }
+  .feedback-box label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 6px;
+  }
+  .feedback-box textarea {
+    width: 100%;
+    min-height: 70px;
+    padding: 10px;
+    border: 1px solid #ccd;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    resize: vertical;
+  }
+  .total-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--dark-blue);
+    color: white;
+    padding: 16px 22px;
+    border-radius: 10px;
+    margin: 28px 0 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .total-bar .label { font-size: 1.15rem; font-weight: 700; }
+  .total-bar .score {
+    background: var(--yellow);
+    color: #333;
+    font-size: 1.4rem;
+    font-weight: 800;
+    padding: 8px 22px;
+    border-radius: 8px;
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.15s;
+  }
+  button:active { transform: scale(0.97); }
+  .btn-primary { background: var(--dark-blue); color: white; }
+  .btn-primary:hover { background: #163a5c; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  .btn-secondary { background: #e0e5eb; color: #333; }
+  .btn-secondary:hover { background: #d0d5db; }
+  .btn-success { background: #2e7d32; color: white; }
+  .btn-success:hover { background: #1b5e20; }
+  .general-feedback {
+    margin-top: 8px;
+  }
+  .general-feedback textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 12px;
+    border: 1px solid #ccd;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+  .signature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 24px;
+    font-size: 0.9rem;
+  }
+  .signature input {
+    width: 100%;
+    padding: 8px 10px;
+    border: none;
+    border-bottom: 2px solid #aaa;
+    background: transparent;
+    font-size: 0.95rem;
+  }
+  footer {
+    text-align: center;
+    padding: 16px;
+    font-size: 0.8rem;
+    color: #777;
+    border-top: 1px solid #eee;
+  }
+  @media print {
+    body { background: white; padding: 0; }
+    .container { box-shadow: none; border-radius: 0; }
+    .actions, button { display: none !important; }
+    td.desc { cursor: default; }
+    header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-title, th, .total-bar, td.crit, .bv-row td, td.score-cell {
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+  }
+  @media (max-width: 800px) {
+    table, thead, tbody, th, td, tr { display: block; }
+    thead { display: none; }
+    tr { margin-bottom: 12px; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+    td.crit { width: 100%; display: block; }
+    td.desc {
+      width: 100%;
+      display: block;
+      border-bottom: 1px solid #eee;
+      padding-left: 12px;
+    }
+    td.desc::before {
+      content: attr(data-level);
+      display: block;
+      font-weight: 700;
+      color: var(--dark-blue);
+      font-size: 0.75rem;
+      margin-bottom: 4px;
+    }
+    td.score-cell { width: 100%; display: block; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo-title">
+      <div>
+        <h1>Evaluatieformulier Mentor</h1>
+        <div class="subtitle">Jaaronderzoek – Gecombineerd (O2 Onderzoeksplan + V3 Stand van zaken)</div>
+      </div>
+    </div>
+    <div class="badge">Ter Sterre · Vak: Jaaronderzoek</div>
+  </header>
+
+  <div class="content">
+    <div class="info-grid">
+      <div>
+        <label for="voornaam">Voornaam</label>
+        <input type="text" id="voornaam" placeholder="Voornaam leerling">
+      </div>
+      <div>
+        <label for="achternaam">Achternaam</label>
+        <input type="text" id="achternaam" placeholder="Achternaam leerling">
+      </div>
+      <div>
+        <label for="klas">Klas</label>
+        <input type="text" id="klas" placeholder="Klas">
+      </div>
+      <div>
+        <label for="mentor">Mentor</label>
+        <input type="text" id="mentor" placeholder="Naam mentor">
+      </div>
+    </div>
+
+    <div class="intro">
+      Dit evaluatieformulier wordt ingevuld door <strong>de mentor</strong>. Klik op een beschrijving om de score (0–3) te selecteren. De totaalscore wordt automatisch berekend.
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" onclick="window.print()">🖨 Afdrukken / PDF</button>
+      <button class="btn-secondary" onclick="resetScores()">↺ Scores wissen</button>
+      <button class="btn-success" onclick="exportData()">💾 Exporteren (JSON)</button>
+    </div>
+
+    <!-- SECTION 1 -->
+    <div class="section" id="sec1">
+      <div class="section-title">1. Afspraken vormelijke vereisten & Attitude tijdens de lessen</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Criterium</th>
+            <th>Valse start (0)</th>
+            <th>Tandje bijsteken (1)</th>
+            <th>Talent in wording (2)</th>
+            <th>Pure klasse (3)</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-id="layout" data-max="3">
+            <td class="crit">Lay-out</td>
+            <td class="desc" data-score="0" data-level="0 – Valse start" onclick="selectScore(this)">Geen gebruik van het voorziene sjabloon en de opgelegde lay-out.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1 – Tandje bijsteken" onclick="selectScore(this)">Sjabloon gebruikt, maar lay-out is chaotisch (bv. geen consistent lettertype).<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2 – Talent in wording" onclick="selectScore(this)">Sjabloon gebruikt; lay-out grotendeels netjes, enkele inconsistenties.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3 – Pure klasse" onclick="selectScore(this)">Sjabloon en opgelegde lay-out consequent gebruikt. Overzichtelijk en netjes.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-layout">–</td>
+          </tr>
+          <tr data-id="upload" data-max="3">
+            <td class="crit">Uploadzone</td>
+            <td class="desc" data-score="0" data-level="0 – Valse start" onclick="selectScore(this)">Niet de gevraagde bestandsnaam EN/OF niet via de juiste uploadzone.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1 – Tandje bijsteken" onclick="selectScore(this)">Bestandsnaam of uploadzone deels correct.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2 – Talent in wording" onclick="selectScore(this)">Bestandsnaam of uploadzone bijna correct.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3 – Pure klasse" onclick="selectScore(this)">Gevraagde bestandsnaam én juiste uploadzone.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-upload">–</td>
+          </tr>
+          <tr data-id="werkhouding" data-max="3">
+            <td class="crit">Werkhouding</td>
+            <td class="desc" data-score="0" data-level="0 – Valse start" onclick="selectScore(this)">Tijd niet nuttig gebruikt voor de opdracht.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1 – Tandje bijsteken" onclick="selectScore(this)">Tijd deels gebruikt, maar (te) snel afgeleid.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2 – Talent in wording" onclick="selectScore(this)">Merendeel van de tijd gewerkt; af en toe afgeleid.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3 – Pure klasse" onclick="selectScore(this)">Tijd efficiënt benut voor de opdracht.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-werkhouding">–</td>
+          </tr>
+          <tr data-id="zelfstandigheid" data-max="3">
+            <td class="crit">Zelfstandigheid</td>
+            <td class="desc" data-score="0" data-level="0 – Valse start" onclick="selectScore(this)">Geen zelfstandigheid; opdracht niet tot een goed einde gebracht.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1 – Tandje bijsteken" onclick="selectScore(this)">Heel wat hulp van de leerkracht nodig.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2 – Talent in wording" onclick="selectScore(this)">Redelijk zelfstandig; enkele keren hulp gevraagd terwijl het zelf kon.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3 – Pure klasse" onclick="selectScore(this)">Zo zelfstandig mogelijk; enkel gerichte hulpvragen indien echt nodig.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-zelfstandigheid">–</td>
+          </tr>
+          <tr class="bv-row">
+            <td colspan="5">BV3_13.02 · De leerlingen zetten (meta)cognitieve leer- en regulatiestrategieën in om zich leerinhouden eigen te maken.</td>
+            <td class="score-cell" id="sub1">0 / 12</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="feedback-box">
+        <label>Feedback sectie 1</label>
+        <textarea id="fb1" placeholder="Schrijf hier je feedback..."></textarea>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section" id="sec2">
+      <div class="section-title">2. Inhoud van het onderzoeksplan (O2)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Criterium</th>
+            <th>Valse start (0)</th>
+            <th>Tandje bijsteken (1)</th>
+            <th>Talent in wording (2)</th>
+            <th>Pure klasse (3)</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-id="benodigdheden" data-max="3">
+            <td class="crit">Volledigheid benodigdheden</td>
+            <td class="desc" data-score="0" data-level="0" onclick="selectScore(this)">Lijst ontbreekt of bevat nauwelijks de noodzakelijke benodigdheden.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1" onclick="selectScore(this)">Lijst onvolledig. Verschillende noodzakelijke materialen/stoffen/apparaten ontbreken of onjuist benoemd.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2" onclick="selectScore(this)">Bijna alle noodzakelijke benodigdheden; meeste correct benoemd.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3" onclick="selectScore(this)">Lijst volledig en nauwkeurig. Alle materialen, stoffen, apparatuur en hulpmiddelen correct benoemd.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-benodigdheden">–</td>
+          </tr>
+          <tr data-id="specificaties" data-max="3">
+            <td class="crit">Specificaties, veiligheid &amp; aansluiting</td>
+            <td class="desc" data-score="0" data-level="0" onclick="selectScore(this)">Onvoldoende gespecificeerd, sluit niet aan bij werkwijze. Veiligheidsvoorzieningen ontbreken.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1" onclick="selectScore(this)">Verschillende relevante specificaties, meetmaterialen of PBM ontbreken.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2" onclick="selectScore(this)">Meeste benodigdheden voldoende gespecificeerd. Meetmateriaal en PBM grotendeels opgenomen.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3" onclick="selectScore(this)">Relevante specificaties vermeld. Meet- en registratiemateriaal + alle noodzakelijke PBM. Sluit volledig aan bij werkwijze.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-specificaties">–</td>
+          </tr>
+          <tr data-id="opbouw" data-max="3">
+            <td class="crit">Logische opbouw werkwijze</td>
+            <td class="desc" data-score="0" data-level="0" onclick="selectScore(this)">Werkwijze ontbreekt of stappen zijn niet uitvoerbaar.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1" onclick="selectScore(this)">Stappen onvolledig of niet in logische volgorde. Belangrijke handelingen ontbreken.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2" onclick="selectScore(this)">Belangrijkste stappen in logische volgorde. Enkele handelingen/meetmomenten onvoldoende uitgewerkt.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3" onclick="selectScore(this)">Alle noodzakelijke handelingen en meetmomenten in logische en correcte volgorde.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-opbouw">–</td>
+          </tr>
+          <tr data-id="duidelijkheid" data-max="3">
+            <td class="crit">Duidelijkheid &amp; nauwkeurigheid</td>
+            <td class="desc" data-score="0" data-level="0" onclick="selectScore(this)">Beschrijving onduidelijk en onvoldoende gedetailleerd om onderzoek uit te voeren.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1" onclick="selectScore(this)">Verschillende stappen onvoldoende concreet. Belangrijke gegevens ontbreken.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2" onclick="selectScore(this)">Meeste stappen duidelijk. Belangrijkste relevante gegevens vermeld.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3" onclick="selectScore(this)">Elke stap helder en nauwkeurig. Alle relevante hoeveelheden, concentraties, volumes, temperaturen, tijden en afmetingen vermeld.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-duidelijkheid">–</td>
+          </tr>
+          <tr data-id="kwaliteit" data-max="3">
+            <td class="crit">Onderzoekskwaliteit &amp; herhaalbaarheid</td>
+            <td class="desc" data-score="0" data-level="0" onclick="selectScore(this)">Niet duidelijk welke variabelen onderzocht worden of hoe gemeten wordt.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1" onclick="selectScore(this)">Variabelen en meetmethoden onvoldoende duidelijk. Weinig aandacht voor betrouwbaarheid, veiligheid en herhalingen.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2" onclick="selectScore(this)">Variabelen en meetmethoden duidelijk. Aandacht voor eerlijke/betrouwbare uitvoering, maar sommige aspecten onvoldoende uitgewerkt.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3" onclick="selectScore(this)">Variabelen en meetmethoden duidelijk. Aandacht voor eerlijke uitvoering, controlevariabelen, herhalingen en veiligheid. Ander kan onderzoek herhalen.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-kwaliteit">–</td>
+          </tr>
+          <tr class="bv-row">
+            <td colspan="5">BV3_15.02 · De leerlingen genereren creatieve ideeën om een probleem op te lossen en bespreken de uitvoerbaarheid ervan aan de hand van criteria.</td>
+            <td class="score-cell" id="sub2">0 / 15</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="feedback-box">
+        <label>Feedback sectie 2</label>
+        <textarea id="fb2" placeholder="Schrijf hier je feedback..."></textarea>
+      </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section" id="sec3">
+      <div class="section-title">3. Toepassen feedback &amp; inschatting haalbaarheid (V3)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Criterium</th>
+            <th>Valse start (0)</th>
+            <th>Tandje bijsteken (1)</th>
+            <th>Talent in wording (2)</th>
+            <th>Pure klasse (3)</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-id="toepassen" data-max="3">
+            <td class="crit">Toepassen feedback &amp; zelfevaluatie</td>
+            <td class="desc" data-score="0" data-level="0" onclick="selectScore(this)">Informatie uit feedback van mentor en (zelf)evaluatie amper/niet toegepast.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1" onclick="selectScore(this)">Slechts gedeeltelijk toegepast. Verschillende fouten komen terug.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2" onclick="selectScore(this)">Voor het merendeel toegepast. Hier en daar komen dezelfde/gelijkaardige fouten terug.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3" onclick="selectScore(this)">Volledig en grondig toegepast. Leerling leerde uit voorgaande fouten.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-toepassen">–</td>
+          </tr>
+          <tr data-id="inschatting" data-max="3">
+            <td class="crit">Realistische inschatting per criterium</td>
+            <td class="desc" data-score="0" data-level="0" onclick="selectScore(this)">Slechts één of geen criterium realistisch ingeschat. Verder nadenken over haalbaarheid nodig.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1" onclick="selectScore(this)">Slechts twee criteria realistisch. Over twee criteria moet nog verder nagedacht worden.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2" onclick="selectScore(this)">Drie criteria realistisch. Over één criterium moet nog verder nagedacht worden.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3" onclick="selectScore(this)">Elk van de vier criteria realistisch. Mogelijke drempels en beperkingen benoemd.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-inschatting">–</td>
+          </tr>
+          <tr data-id="bewijs" data-max="3">
+            <td class="crit">Bewijs haalbaarheid onderzoek</td>
+            <td class="desc" data-score="0" data-level="0" onclick="selectScore(this)">Bewijst niet dat onderzoek haalbaar is. Voor 3–4 criteria moeten aanpassingen gebeuren.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1" onclick="selectScore(this)">Slechts gedeeltelijk bewezen. Voor twee criteria moet nog verder nagedacht worden.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2" onclick="selectScore(this)">Voor het merendeel bewezen. Voor één criterium moet nog verder nagedacht worden.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3" onclick="selectScore(this)">Voor elk criterium bewezen, ondanks mogelijke drempels en beperkingen.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-bewijs">–</td>
+          </tr>
+          <tr class="bv-row">
+            <td colspan="5">BV3_13.01 + BV3_13.02 + BV3_15.02 · Reflecteren, strategieën inzetten &amp; uitvoerbaarheid bespreken.</td>
+            <td class="score-cell" id="sub3">0 / 9</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="feedback-box">
+        <label>Feedback sectie 3</label>
+        <textarea id="fb3" placeholder="Schrijf hier je feedback..."></textarea>
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section" id="sec4">
+      <div class="section-title">4. Zelfmotivatie, aandachtspunten &amp; zelfevaluatie</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Criterium</th>
+            <th>Valse start (0)</th>
+            <th>Tandje bijsteken (1)</th>
+            <th>Talent in wording (2)</th>
+            <th>Pure klasse (3)</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-id="motivatie" data-max="3">
+            <td class="crit">Inschatting zelfmotivatie</td>
+            <td class="desc" data-score="0" data-level="0" onclick="selectScore(this)">Inschatting niet of op niet-realistische manier uitgevoerd.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1" onclick="selectScore(this)">Eigen zelfmotivatie slechts gedeeltelijk realistisch ingeschat.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2" onclick="selectScore(this)">Voor de meeste categorieën volledig en realistisch ingeschat.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3" onclick="selectScore(this)">Voor elke categorie volledig en realistisch ingeschat.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-motivatie">–</td>
+          </tr>
+          <tr data-id="aandacht" data-max="3">
+            <td class="crit">Formulering aandachtspunten</td>
+            <td class="desc" data-score="0" data-level="0" onclick="selectScore(this)">Geen relevant, duidelijk aandachtspunt geformuleerd.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1" onclick="selectScore(this)">Eén relevant, duidelijk aandachtspunt.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2" onclick="selectScore(this)">Twee relevante, duidelijke aandachtspunten.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3" onclick="selectScore(this)">Drie relevante, duidelijke aandachtspunten.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-aandacht">–</td>
+          </tr>
+          <tr data-id="zelfeval" data-max="3">
+            <td class="crit">Zelfevaluatie en -reflectie</td>
+            <td class="desc" data-score="0" data-level="0" onclick="selectScore(this)">Niet uitgevoerd OF komt amper overeen met werkhouding/eindresultaat.<span class="score-hint">0</span></td>
+            <td class="desc" data-score="1" data-level="1" onclick="selectScore(this)">Slechts voor een deel uitgevoerd. Hier en daar komt het niet overeen.<span class="score-hint">1</span></td>
+            <td class="desc" data-score="2" data-level="2" onclick="selectScore(this)">Voor elk onderdeel uitgevoerd. Hier en daar komt het niet overeen met werkhouding/eindresultaat.<span class="score-hint">2</span></td>
+            <td class="desc" data-score="3" data-level="3" onclick="selectScore(this)">Waarheidsgetrouw voor elk onderdeel. Leerling benoemt eigen sterktes en werkpunten.<span class="score-hint">3</span></td>
+            <td class="score-cell" id="score-zelfeval">–</td>
+          </tr>
+          <tr class="bv-row">
+            <td colspan="5">BV3_13.01 + BV3_13.02 · Reflecteren cyclisch &amp; (meta)cognitieve strategieën inzetten.</td>
+            <td class="score-cell" id="sub4">0 / 9</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="feedback-box">
+        <label>Feedback sectie 4</label>
+        <textarea id="fb4" placeholder="Schrijf hier je feedback..."></textarea>
+      </div>
+    </div>
+
+    <!-- TOTAL -->
+    <div class="total-bar">
+      <div class="label">TOTAALSCORE</div>
+      <div class="score" id="totaal">0 / 45</div>
+    </div>
+
+    <div class="general-feedback">
+      <label for="algemeen" style="font-weight:600; display:block; margin-bottom:6px;">Algemene feedback / opmerkingen mentor</label>
+      <textarea id="algemeen" placeholder="Algemene opmerkingen, sterke punten, werkpunten, tips voor de volgende fase..."></textarea>
+    </div>
+
+    <div class="signature">
+      <div>
+        <label>Datum</label>
+        <input type="date" id="datum">
+      </div>
+      <div>
+        <label>Handtekening mentor</label>
+        <input type="text" id="handtekening" placeholder="Naam / paraaf">
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Ter Sterre · Evaluatieformulier Jaaronderzoek (O2 + V3) · Interactieve mentorversie
+  </footer>
+</div>
+
+<script>
+const scores = {};
+
+function selectScore(cell) {
+  const row = cell.closest('tr');
+  const id = row.dataset.id;
+  const value = parseInt(cell.dataset.score, 10);
+
+  // Clear previous selection in this row
+  row.querySelectorAll('td.desc').forEach(td => td.classList.remove('selected'));
+  cell.classList.add('selected');
+
+  scores[id] = value;
+  document.getElementById('score-' + id).textContent = value;
+  updateTotals();
+}
+
+function updateTotals() {
+  // Section subtotals (simplified display)
+  const s1 = ['layout','upload','werkhouding','zelfstandigheid'];
+  const s2 = ['benodigdheden','specificaties','opbouw','duidelijkheid','kwaliteit'];
+  const s3 = ['toepassen','inschatting','bewijs'];
+  const s4 = ['motivatie','aandacht','zelfeval'];
+
+  const sum = arr => arr.reduce((a,k) => a + (scores[k] ?? 0), 0);
+  const count = arr => arr.filter(k => scores[k] !== undefined).length;
+
+  document.getElementById('sub1').textContent = sum(s1) + ' / 12';
+  document.getElementById('sub2').textContent = sum(s2) + ' / 15';
+  document.getElementById('sub3').textContent = sum(s3) + ' / 9';
+  document.getElementById('sub4').textContent = sum(s4) + ' / 9';
+
+  const total = sum([...s1,...s2,...s3,...s4]);
+  document.getElementById('totaal').textContent = total + ' / 45';
+}
+
+function resetScores() {
+  if (!confirm('Alle scores wissen?')) return;
+  Object.keys(scores).forEach(k => delete scores[k]);
+  document.querySelectorAll('td.desc').forEach(td => td.classList.remove('selected'));
+  document.querySelectorAll('.score-cell').forEach(td => {
+    if (td.id && td.id.startsWith('score-')) td.textContent = '–';
+  });
+  updateTotals();
+}
+
+function exportData() {
+  const data = {
+    leerling: {
+      voornaam: document.getElementById('voornaam').value,
+      achternaam: document.getElementById('achternaam').value,
+      klas: document.getElementById('klas').value,
+      mentor: document.getElementById('mentor').value
+    },
+    scores: {...scores},
+    feedback: {
+      sec1: document.getElementById('fb1').value,
+      sec2: document.getElementById('fb2').value,
+      sec3: document.getElementById('fb3').value,
+      sec4: document.getElementById('fb4').value,
+      algemeen: document.getElementById('algemeen').value
+    },
+    datum: document.getElementById('datum').value,
+    handtekening: document.getElementById('handtekening').value,
+    totaal: Object.values(scores).reduce((a,b)=>a+b,0)
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `evaluatie_${data.leerling.achternaam || 'leerling'}_${data.leerling.voornaam || ''}.json`;
+  a.click();
+}
+
+// Set today's date
+document.getElementById('datum').valueAsDate = new Date();
+</script>
+</body>
+</html>
